@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Wood Heaven — Premium Wooden Furniture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:#F5F1E8;color:#2C1A0E;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+
+/* ─── CSS VARIABLES ─────────────────────────────────────────── */
+:root{
+  --brown:#5C3A21;
+  --brown-dark:#3a2210;
+  --beige:#F5F1E8;
+  --beige-dark:#ede8d8;
+  --white:#FFFFFF;
+  --gold:#C8A45D;
+  --gold-light:#dbb97a;
+  --text:#2C1A0E;
+  --text-muted:#7a6352;
+  --serif:'Cormorant Garamond',serif;
+  --sans:'DM Sans',sans-serif;
+  --transition:0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+  --shadow:0 8px 40px rgba(92,58,33,0.12);
+  --shadow-lg:0 20px 60px rgba(92,58,33,0.18);
+}
+
+/* ─── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#F5F1E8}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ─── GRAIN TEXTURE OVERLAY ─────────────────────────────────── */
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  opacity:0.028;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat:repeat;background-size:256px 256px;
+}
+
+/* ─── UTILITY ───────────────────────────────────────────────── */
+.container{width:min(1200px,90%);margin-inline:auto}
+.section-label{
+  font-family:var(--sans);font-size:0.72rem;font-weight:500;letter-spacing:0.22em;
+  text-transform:uppercase;color:var(--gold);display:block;margin-bottom:1rem;
+}
+.section-title{
+  font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);font-weight:300;
+  color:var(--brown);line-height:1.15;margin-bottom:1.5rem;
+}
+.section-title em{font-style:italic;color:var(--gold)}
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.85rem 2.2rem;font-family:var(--sans);font-size:0.82rem;
+  font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;background:rgba(255,255,255,0.15);
+  transform:translateX(-100%) skewX(-15deg);transition:transform 0.5s ease;
+}
+.btn:hover::before{transform:translateX(110%) skewX(-15deg)}
+.btn-primary{background:var(--brown);color:var(--white)}
+.btn-primary:hover{background:var(--brown-dark);transform:translateY(-2px);box-shadow:0 8px 25px rgba(92,58,33,0.35)}
+.btn-gold{background:var(--gold);color:var(--white)}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 25px rgba(200,164,93,0.4)}
+.btn-outline{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.btn-outline:hover{background:var(--brown);color:var(--white);transform:translateY(-2px)}
+
+/* ─── SCROLL ANIMATIONS ──────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.9s ease,transform 0.9s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.9s ease,transform 0.9s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(0.9);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.delay-1{transition-delay:0.1s}.delay-2{transition-delay:0.2s}
+.delay-3{transition-delay:0.3s}.delay-4{transition-delay:0.4s}
+.delay-5{transition-delay:0.5s}.delay-6{transition-delay:0.6s}
+
+/* ─── NAVBAR ─────────────────────────────────────────────────── */
+#navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:1.5rem 0;transition:background 0.5s ease,padding 0.4s ease,box-shadow 0.4s ease;
+}
+#navbar.scrolled{
+  background:rgba(245,241,232,0.97);backdrop-filter:blur(12px);
+  padding:0.9rem 0;box-shadow:0 2px 30px rgba(92,58,33,0.1);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  width:min(1300px,92%);margin-inline:auto;
+}
+.nav-logo{
+  font-family:var(--serif);font-size:1.65rem;font-weight:600;color:var(--white);
+  letter-spacing:0.04em;transition:color 0.4s;
+}
+.nav-logo span{color:var(--gold)}
+#navbar.scrolled .nav-logo{color:var(--brown)}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{
+  font-family:var(--sans);font-size:0.8rem;font-weight:400;letter-spacing:0.14em;
+  text-transform:uppercase;color:rgba(255,255,255,0.88);position:relative;
+  transition:color 0.3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:1.5px;
+  background:var(--gold);transition:width 0.35s ease;
+}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+#navbar.scrolled .nav-links a{color:var(--text-muted)}
+#navbar.scrolled .nav-links a:hover{color:var(--brown)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--white);transition:var(--transition)}
+#navbar.scrolled .hamburger span{background:var(--brown)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{
+  display:none;flex-direction:column;gap:0;
+  background:rgba(245,241,232,0.98);backdrop-filter:blur(16px);
+  position:fixed;top:0;left:0;width:100%;height:100vh;
+  justify-content:center;align-items:center;z-index:999;
+  transform:translateX(100%);transition:transform 0.5s cubic-bezier(0.77,0,0.175,1);
+}
+.mobile-menu.open{transform:translateX(0)}
+.mobile-menu a{
+  font-family:var(--serif);font-size:2.5rem;font-weight:300;color:var(--brown);
+  padding:1rem 0;letter-spacing:0.06em;transition:color 0.3s,letter-spacing 0.3s;
+}
+.mobile-menu a:hover{color:var(--gold);letter-spacing:0.12em}
+
+/* ─── HERO SLIDER ────────────────────────────────────────────── */
+#hero{position:relative;height:100vh;min-height:600px;overflow:hidden}
+.slides{width:100%;height:100%;position:relative}
+.slide{
+  position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;
+  background-size:cover;background-position:center;
+}
+.slide.active{opacity:1}
+/* overlay handled inside each SVG via textShield gradients */
+
+/* Slides now contain inline SVG scenes — no background needed */
+.slide-1,.slide-2,.slide-3,.slide-4{background:#1a0e07}
+.slide svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* Ken-Burns on active slide SVG */
+.slide.active svg{animation:kenBurns 8s ease-out forwards}
+@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.04)}}
+
+.hero-content{
+  position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 8vw;max-width:800px;
+}
+.hero-eyebrow{
+  font-family:var(--sans);font-size:0.75rem;letter-spacing:0.3em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;
+  opacity:0;transform:translateY(20px);transition:opacity 0.8s ease 0.3s,transform 0.8s ease 0.3s;
+}
+.hero-title{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(2.5rem,6vw,5rem);color:var(--white);line-height:1.1;
+  margin-bottom:1.2rem;
+  opacity:0;transform:translateY(30px);transition:opacity 0.9s ease 0.5s,transform 0.9s ease 0.5s;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-family:var(--sans);font-weight:300;font-size:clamp(0.95rem,2vw,1.15rem);
+  color:rgba(255,255,255,0.82);max-width:460px;line-height:1.7;margin-bottom:2.5rem;
+  opacity:0;transform:translateY(20px);transition:opacity 0.8s ease 0.7s,transform 0.8s ease 0.7s;
+}
+.hero-cta{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;transform:translateY(20px);transition:opacity 0.8s ease 0.9s,transform 0.8s ease 0.9s;
+}
+.hero-content.animated .hero-eyebrow,
+.hero-content.animated .hero-title,
+.hero-content.animated .hero-sub,
+.hero-content.animated .hero-cta{opacity:1;transform:translateY(0)}
+
+.btn-hero-outline{
+  background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,0.55);
+  transition:var(--transition);
+}
+.btn-hero-outline:hover{border-color:var(--white);background:rgba(255,255,255,0.12);transform:translateY(-2px)}
+
+/* Slider dots */
+.slider-dots{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  z-index:10;display:flex;gap:0.6rem;
+}
+.dot{
+  width:28px;height:3px;background:rgba(255,255,255,0.35);
+  border-radius:2px;cursor:pointer;transition:var(--transition);
+}
+.dot.active{background:var(--gold);width:48px}
+
+/* Slider arrows */
+.slider-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+  width:48px;height:48px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.12);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.25);color:var(--white);cursor:pointer;
+  transition:var(--transition);border-radius:0;
+}
+.slider-arrow:hover{background:var(--gold);border-color:var(--gold);transform:translateY(-50%) scale(1.05)}
+.slider-arrow.prev{left:2rem}
+.slider-arrow.next{right:2rem}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:2.5rem;right:3rem;z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+}
+.scroll-hint span{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.55);writing-mode:vertical-rl;
+}
+.scroll-line{
+  width:1px;height:50px;background:rgba(255,255,255,0.3);position:relative;overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;
+  background:var(--gold);animation:scrollLine 2s ease infinite;
+}
+@keyframes scrollLine{to{top:200%}}
+
+/* ─── SECTION DIVIDER ────────────────────────────────────────── */
+.divider{
+  width:100%;overflow:hidden;line-height:0;
+  background:var(--beige);
+}
+.divider svg{display:block}
+
+/* ─── MARQUEE STRIP ──────────────────────────────────────────── */
+.marquee-strip{
+  background:var(--brown);padding:1rem 0;overflow:hidden;
+  border-top:1px solid rgba(200,164,93,0.2);
+  border-bottom:1px solid rgba(200,164,93,0.2);
+}
+.marquee-track{
+  display:flex;gap:3rem;white-space:nowrap;
+  animation:marquee 24s linear infinite;
+}
+.marquee-track span{
+  font-family:var(--serif);font-size:1.1rem;font-weight:300;
+  font-style:italic;color:rgba(245,241,232,0.7);
+  display:flex;align-items:center;gap:3rem;
+}
+.marquee-track span::after{content:'✦';color:var(--gold);font-style:normal;font-size:0.7rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── FEATURED PRODUCTS ──────────────────────────────────────── */
+#products{padding:7rem 0;background:var(--beige)}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header .section-title{margin-bottom:0.75rem}
+.section-header p{color:var(--text-muted);font-size:0.95rem;max-width:480px;margin:0 auto;line-height:1.7}
+.products-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;
+}
+.product-card{
+  background:var(--white);border-radius:2px;overflow:hidden;
+  transition:transform 0.45s ease,box-shadow 0.45s ease;
+  cursor:pointer;position:relative;
+}
+.product-card:hover{transform:translateY(-10px);box-shadow:var(--shadow-lg)}
+.product-img{
+  aspect-ratio:4/3;overflow:hidden;position:relative;
+}
+.product-img-inner{
+  width:100%;height:100%;transition:transform 0.7s ease;
+  background-size:cover;background-position:center;
+}
+.product-card:hover .product-img-inner{transform:scale(1.08)}
+.product-badge{
+  position:absolute;top:1rem;left:1rem;z-index:2;
+  background:var(--gold);color:var(--white);
+  font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.25rem 0.7rem;font-weight:500;
+}
+.product-info{padding:1.5rem}
+.product-category{
+  font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.4rem;
+}
+.product-name{
+  font-family:var(--serif);font-size:1.3rem;font-weight:400;
+  color:var(--brown);margin-bottom:0.4rem;
+}
+.product-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.6;margin-bottom:1.2rem}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{
+  font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--brown);
+}
+.product-price span{font-size:0.75rem;font-family:var(--sans);font-weight:300;color:var(--text-muted);margin-left:0.2rem}
+.btn-card{
+  padding:0.55rem 1.2rem;font-size:0.72rem;letter-spacing:0.1em;
+  background:transparent;border:1.5px solid var(--brown);color:var(--brown);
+  transition:var(--transition);cursor:pointer;text-transform:uppercase;font-family:var(--sans);
+  position:relative;overflow:hidden;
+}
+.btn-card::before{
+  content:'';position:absolute;inset:0;background:var(--brown);
+  transform:scaleX(0);transform-origin:left;transition:transform 0.35s ease;
+}
+.btn-card:hover::before{transform:scaleX(1)}
+.btn-card span{position:relative;z-index:1;transition:color 0.35s}
+.btn-card:hover span{color:var(--white)}
+
+/* Product image patterns */
+.p1{background:linear-gradient(135deg,#8B6343 0%,#5C3A21 50%,#3a2210 100%)}
+.p2{background:linear-gradient(135deg,#6b4a2e 0%,#9a7040 50%,#C8A45D 100%)}
+.p3{background:linear-gradient(135deg,#3a2210 0%,#7a5432 50%,#a07040 100%)}
+.p4{background:linear-gradient(135deg,#5C3A21 0%,#8B6343 40%,#C8A45D 100%)}
+.p5{background:linear-gradient(135deg,#4a2c14 0%,#6b4a2e 50%,#9a7040 100%)}
+.p6{background:linear-gradient(135deg,#2C1A0E 0%,#5C3A21 50%,#8B6343 100%)}
+
+/* add furniture silhouettes via pseudo */
+.product-img-inner{position:relative}
+.product-img-inner::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:80%;height:70%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'%3E%3Crect x='20' y='80' width='160' height='16' rx='2' fill='rgba(255,255,255,0.12)'/%3E%3Crect x='30' y='40' width='140' height='40' rx='3' fill='rgba(255,255,255,0.1)'/%3E%3Crect x='22' y='96' width='10' height='40' rx='2' fill='rgba(255,255,255,0.1)'/%3E%3Crect x='168' y='96' width='10' height='40' rx='2' fill='rgba(255,255,255,0.1)'/%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;background-position:bottom;
+  pointer-events:none;opacity:0.8;
+}
+
+/* ─── ABOUT ──────────────────────────────────────────────────── */
+#about{padding:7rem 0;background:var(--white)}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;
+}
+.about-img-wrapper{position:relative}
+.about-img{
+  width:100%;aspect-ratio:4/5;
+  background:linear-gradient(160deg,#5C3A21,#2C1A0E);
+  border-radius:2px;overflow:hidden;position:relative;
+}
+.about-img::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(
+    85deg,transparent,transparent 20px,rgba(200,164,93,0.04) 20px,rgba(200,164,93,0.04) 21px
+  ),repeating-linear-gradient(
+    5deg,transparent,transparent 8px,rgba(200,164,93,0.03) 8px,rgba(200,164,93,0.03) 9px
+  );
+}
+.about-img-accent{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  width:65%;aspect-ratio:1;
+  background:var(--beige);border:8px solid var(--white);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:0.3rem;box-shadow:var(--shadow);
+}
+.about-img-accent .stat-num{
+  font-family:var(--serif);font-size:2.8rem;font-weight:300;color:var(--brown);line-height:1;
+}
+.about-img-accent .stat-label{
+  font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-muted);
+}
+.about-text .section-title{text-align:left}
+.about-text p{color:var(--text-muted);line-height:1.85;margin-bottom:1.2rem;font-size:0.95rem}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2.5rem 0}
+.value-item{display:flex;gap:1rem;align-items:flex-start}
+.value-icon{
+  width:42px;height:42px;min-width:42px;
+  background:var(--beige);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:1.1rem;margin-top:0.1rem;
+}
+.value-title{font-family:var(--serif);font-size:1.1rem;color:var(--brown);margin-bottom:0.3rem}
+.value-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+
+/* ─── GALLERY ────────────────────────────────────────────────── */
+#gallery{padding:7rem 0;background:var(--beige)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(3,220px);
+  gap:0.8rem;
+  margin-top:3rem;
+}
+.gallery-item{
+  overflow:hidden;cursor:pointer;position:relative;border-radius:2px;
+  background:linear-gradient(135deg,#5C3A21,#2C1A0E);
+}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery-item:nth-child(4){grid-column:span 2}
+.gallery-item:nth-child(6){grid-column:span 2}
+.gallery-inner{
+  width:100%;height:100%;transition:transform 0.6s ease;
+  background-size:cover;background-position:center;position:relative;
+}
+.gallery-item:hover .gallery-inner{transform:scale(1.07)}
+.gallery-overlay{
+  position:absolute;inset:0;background:rgba(44,26,14,0);
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.4s ease;z-index:2;
+}
+.gallery-overlay i{
+  color:var(--white);font-size:1.8rem;opacity:0;
+  transform:scale(0.5);transition:all 0.4s ease;
+}
+.gallery-item:hover .gallery-overlay{background:rgba(44,26,14,0.45)}
+.gallery-item:hover .gallery-overlay i{opacity:1;transform:scale(1)}
+
+/* gallery bg patterns */
+.g1{background:linear-gradient(160deg,#3a2210 0%,#6b4a2e 50%,#9a7040 100%)}
+.g2{background:linear-gradient(140deg,#5C3A21 0%,#8B6343 100%)}
+.g3{background:linear-gradient(155deg,#2C1A0E 0%,#5C3A21 60%,#7a5432 100%)}
+.g4{background:linear-gradient(135deg,#6b4a2e 0%,#a07040 50%,#C8A45D 100%)}
+.g5{background:linear-gradient(145deg,#4a2c14 0%,#7a5432 100%)}
+.g6{background:linear-gradient(160deg,#3a2210 0%,#5C3A21 40%,#8B6343 100%)}
+.g7{background:linear-gradient(150deg,#2C1A0E 0%,#4a2c14 50%,#7a5432 100%)}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.93);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.4s ease;
+}
+.lightbox.active{opacity:1;pointer-events:all}
+.lightbox-content{
+  width:min(80vw,900px);aspect-ratio:4/3;
+  background:var(--brown);border-radius:2px;position:relative;
+  transform:scale(0.85);transition:transform 0.4s ease;
+}
+.lightbox.active .lightbox-content{transform:scale(1)}
+.lightbox-close{
+  position:absolute;top:-3rem;right:0;color:rgba(255,255,255,0.7);
+  font-size:1.5rem;cursor:pointer;transition:color 0.3s,transform 0.3s;
+  background:none;border:none;
+}
+.lightbox-close:hover{color:var(--gold);transform:rotate(90deg)}
+
+/* ─── TESTIMONIALS ───────────────────────────────────────────── */
+#testimonials{padding:7rem 0;background:var(--brown);position:relative;overflow:hidden}
+#testimonials::before{
+  content:'';position:absolute;inset:0;opacity:0.03;
+  background:repeating-linear-gradient(
+    90deg,transparent,transparent 40px,rgba(200,164,93,1) 40px,rgba(200,164,93,1) 41px
+  );
+}
+.testimonials-header .section-label{color:var(--gold)}
+.testimonials-header .section-title{color:var(--white)}
+.testimonials-header{text-align:center;margin-bottom:4rem}
+.test-slider-wrapper{overflow:hidden;position:relative}
+.test-track{display:flex;transition:transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)}
+.testimonial-card{
+  min-width:100%;padding:0 2rem;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+.test-quote-icon{
+  font-family:var(--serif);font-size:6rem;color:var(--gold);opacity:0.3;
+  line-height:1;margin-bottom:0.5rem;font-weight:300;
+}
+.test-text{
+  font-family:var(--serif);font-size:clamp(1.1rem,2.5vw,1.5rem);
+  font-style:italic;font-weight:300;color:rgba(245,241,232,0.92);
+  max-width:680px;line-height:1.7;margin-bottom:2rem;
+}
+.test-stars{color:var(--gold);font-size:1rem;letter-spacing:0.15em;margin-bottom:1.5rem}
+.test-author{display:flex;align-items:center;gap:1rem}
+.test-avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--brown));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.3rem;color:var(--white);font-weight:300;
+  border:2px solid var(--gold);
+}
+.test-name{font-family:var(--serif);font-size:1.1rem;color:var(--white);margin-bottom:0.2rem}
+.test-role{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,241,232,0.45)}
+.test-nav{
+  display:flex;gap:0.8rem;justify-content:center;margin-top:3rem;
+}
+.test-nav button{
+  width:42px;height:42px;border-radius:50%;background:transparent;
+  border:1px solid rgba(200,164,93,0.4);color:var(--gold);cursor:pointer;
+  transition:var(--transition);font-size:0.85rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.test-nav button:hover{background:var(--gold);color:var(--white);border-color:var(--gold)}
+.test-dots{display:flex;gap:0.5rem;justify-content:center;margin-top:1.5rem}
+.test-dot{
+  width:6px;height:6px;border-radius:50%;background:rgba(200,164,93,0.3);
+  cursor:pointer;transition:var(--transition);
+}
+.test-dot.active{background:var(--gold);width:24px;border-radius:3px}
+
+/* ─── CONTACT ────────────────────────────────────────────────── */
+#contact{padding:7rem 0;background:var(--white)}
+.contact-grid{
+  display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:start;
+}
+.contact-form-side .section-title{text-align:left}
+.form-group{margin-bottom:1.5rem;position:relative}
+.form-group label{
+  display:block;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--text-muted);margin-bottom:0.6rem;
+}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:0.9rem 1.1rem;
+  background:var(--beige);border:1.5px solid transparent;
+  font-family:var(--sans);font-size:0.9rem;color:var(--text);
+  transition:var(--transition);outline:none;border-radius:0;
+  appearance:none;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:var(--gold);background:var(--white);
+  box-shadow:0 0 0 4px rgba(200,164,93,0.1);
+}
+.form-group textarea{height:130px;resize:vertical;vertical-align:top}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.contact-info-side{padding-top:1rem}
+.contact-info-title{
+  font-family:var(--serif);font-size:1.8rem;color:var(--brown);margin-bottom:0.5rem;
+}
+.contact-info-sub{color:var(--text-muted);font-size:0.9rem;margin-bottom:2.5rem;line-height:1.7}
+.contact-item{
+  display:flex;gap:1.2rem;align-items:flex-start;margin-bottom:2rem;
+}
+.contact-icon{
+  width:48px;height:48px;min-width:48px;background:var(--beige);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:1.1rem;border-radius:50%;
+  transition:var(--transition);
+}
+.contact-item:hover .contact-icon{background:var(--gold);color:var(--white)}
+.contact-item-label{
+  font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.25rem;
+}
+.contact-item-value{font-family:var(--serif);font-size:1.05rem;color:var(--brown)}
+.map-placeholder{
+  width:100%;height:220px;background:var(--beige);margin-top:2.5rem;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:2px;overflow:hidden;position:relative;
+}
+.map-placeholder iframe{width:100%;height:100%;border:0}
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+footer{background:var(--brown-dark);padding:4.5rem 0 0}
+.footer-grid{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;
+}
+.footer-brand .footer-logo{
+  font-family:var(--serif);font-size:1.8rem;color:var(--white);
+  margin-bottom:1rem;
+}
+.footer-brand .footer-logo span{color:var(--gold)}
+.footer-brand p{
+  color:rgba(245,241,232,0.45);font-size:0.85rem;line-height:1.8;
+  max-width:260px;margin-bottom:1.5rem;
+}
+.social-links{display:flex;gap:0.8rem}
+.social-link{
+  width:38px;height:38px;border:1px solid rgba(245,241,232,0.15);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(245,241,232,0.5);font-size:0.9rem;
+  transition:var(--transition);border-radius:50%;
+}
+.social-link:hover{background:var(--gold);border-color:var(--gold);color:var(--white);transform:translateY(-3px)}
+.footer-col h4{
+  font-family:var(--serif);font-size:1.1rem;color:var(--white);
+  margin-bottom:1.4rem;font-weight:400;
+}
+.footer-col ul li{margin-bottom:0.75rem}
+.footer-col ul li a{
+  color:rgba(245,241,232,0.45);font-size:0.84rem;
+  transition:color 0.3s,padding-left 0.3s;display:inline-block;
+}
+.footer-col ul li a:hover{color:var(--gold);padding-left:6px}
+.footer-bottom{
+  border-top:1px solid rgba(245,241,232,0.08);
+  padding:1.5rem 0;display:flex;
+  align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-bottom p{color:rgba(245,241,232,0.3);font-size:0.78rem}
+.footer-bottom a{color:var(--gold);transition:opacity 0.3s}
+.footer-bottom a:hover{opacity:0.7}
+
+/* ─── TOAST ──────────────────────────────────────────────────── */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:5000;
+  background:var(--brown);color:var(--white);
+  padding:1rem 1.5rem;border-left:4px solid var(--gold);
+  font-size:0.85rem;box-shadow:var(--shadow-lg);
+  transform:translateX(120%);transition:transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  max-width:300px;
+}
+.toast.show{transform:translateX(0)}
+
+/* ─── BACK TO TOP ────────────────────────────────────────────── */
+#btt{
+  position:fixed;bottom:2rem;left:2rem;z-index:500;
+  width:44px;height:44px;background:var(--gold);color:var(--white);
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;opacity:0;transform:translateY(20px);
+  transition:opacity 0.4s ease,transform 0.4s ease,background 0.3s;
+  border-radius:50%;
+}
+#btt.visible{opacity:1;transform:translateY(0)}
+#btt:hover{background:var(--brown)}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media(max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .about-grid{gap:4rem}
+  .contact-grid{gap:3rem}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:auto}
+  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .gallery-item:nth-child(4){grid-column:span 1}
+  .gallery-item:nth-child(6){grid-column:span 1}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{display:flex}
+  .about-grid{grid-template-columns:1fr;gap:3rem}
+  .about-img-wrapper{order:-1}
+  .contact-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .gallery-grid{
+    grid-template-columns:repeat(2,1fr);
+    grid-template-rows:auto;
+  }
+  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .gallery-item:nth-child(4){grid-column:span 2}
+  .gallery-item:nth-child(6){grid-column:span 2}
+  .hero-content{padding:0 6vw}
+  .slider-arrow{display:none}
+  .scroll-hint{display:none}
+  .form-row{grid-template-columns:1fr}
+  .about-values{grid-template-columns:1fr}
+  .about-img-accent{width:55%}
+}
+@media(max-width:480px){
+  .products-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item:nth-child(1),.gallery-item:nth-child(4),.gallery-item:nth-child(6){grid-column:span 1}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">Wood <span>Heaven</span></a>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#products" onclick="closeMobile()">Products</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════ -->
+<section id="home">
+  <div id="hero">
+    <div class="slides" id="slides">
+
+      <!-- SLIDE 1 — Warm Living Room at Golden Hour -->
+      <div class="slide slide-1 active">
+        <svg viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a0a03"/>
+              <stop offset="60%" stop-color="#3d1a08"/>
+              <stop offset="100%" stop-color="#6b3310"/>
+            </linearGradient>
+            <linearGradient id="floor1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5c3218"/>
+              <stop offset="100%" stop-color="#3a1e0a"/>
+            </linearGradient>
+            <linearGradient id="wall1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1f0d04"/>
+              <stop offset="50%" stop-color="#3a1a08"/>
+              <stop offset="100%" stop-color="#1f0d04"/>
+            </linearGradient>
+            <linearGradient id="sofa1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7a4520"/>
+              <stop offset="100%" stop-color="#4a2810"/>
+            </linearGradient>
+            <linearGradient id="light1" x1="0.5" y1="0" x2="0.5" y2="1">
+              <stop offset="0%" stop-color="#C8A45D" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="glow1" cx="50%" cy="0%" r="60%">
+              <stop offset="0%" stop-color="#C8A45D" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="rug1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8B4513" stop-opacity="0.6"/>
+              <stop offset="50%" stop-color="#C8A45D" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#8B4513" stop-opacity="0.6"/>
+            </linearGradient>
+          </defs>
+          <!-- Background wall -->
+          <rect width="1400" height="800" fill="url(#sky1)"/>
+          <rect width="1400" height="800" fill="url(#glow1)"/>
+          <!-- Subtle wall paneling -->
+          <rect x="0" y="0" width="1400" height="560" fill="url(#wall1)" opacity="0.7"/>
+          <!-- Wall panels -->
+          <rect x="80" y="60" width="260" height="420" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.18"/>
+          <rect x="100" y="80" width="220" height="380" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.1"/>
+          <rect x="360" y="60" width="320" height="420" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.18"/>
+          <rect x="380" y="80" width="280" height="380" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.1"/>
+          <rect x="700" y="60" width="320" height="420" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.18"/>
+          <rect x="720" y="80" width="280" height="380" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.1"/>
+          <rect x="1040" y="60" width="280" height="420" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.18"/>
+          <!-- Skirting board -->
+          <rect x="0" y="520" width="1400" height="12" fill="#2a1208" opacity="0.9"/>
+          <!-- Floor -->
+          <rect x="0" y="532" width="1400" height="268" fill="url(#floor1)"/>
+          <!-- Floor wood grain lines -->
+          <line x1="0" y1="560" x2="1400" y2="560" stroke="#4a2010" stroke-width="0.8" opacity="0.5"/>
+          <line x1="0" y1="588" x2="1400" y2="588" stroke="#4a2010" stroke-width="0.8" opacity="0.5"/>
+          <line x1="0" y1="616" x2="1400" y2="616" stroke="#4a2010" stroke-width="0.8" opacity="0.5"/>
+          <line x1="0" y1="644" x2="1400" y2="644" stroke="#4a2010" stroke-width="0.8" opacity="0.5"/>
+          <line x1="0" y1="672" x2="1400" y2="672" stroke="#4a2010" stroke-width="0.8" opacity="0.5"/>
+          <line x1="0" y1="700" x2="1400" y2="700" stroke="#4a2010" stroke-width="0.8" opacity="0.5"/>
+          <!-- Floor plank verticals -->
+          <line x1="200" y1="532" x2="220" y2="800" stroke="#3a1808" stroke-width="0.5" opacity="0.4"/>
+          <line x1="420" y1="532" x2="440" y2="800" stroke="#3a1808" stroke-width="0.5" opacity="0.4"/>
+          <line x1="620" y1="532" x2="640" y2="800" stroke="#3a1808" stroke-width="0.5" opacity="0.4"/>
+          <line x1="820" y1="532" x2="840" y2="800" stroke="#3a1808" stroke-width="0.5" opacity="0.4"/>
+          <line x1="1020" y1="532" x2="1040" y2="800" stroke="#3a1808" stroke-width="0.5" opacity="0.4"/>
+          <line x1="1220" y1="532" x2="1240" y2="800" stroke="#3a1808" stroke-width="0.5" opacity="0.4"/>
+          <!-- Area rug -->
+          <ellipse cx="700" cy="660" rx="460" ry="80" fill="url(#rug1)"/>
+          <ellipse cx="700" cy="660" rx="430" ry="68" fill="none" stroke="#C8A45D" stroke-width="1" opacity="0.3"/>
+          <ellipse cx="700" cy="660" rx="400" ry="56" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.2"/>
+          <!-- Large sofa — main piece -->
+          <rect x="300" y="460" width="780" height="90" rx="4" fill="url(#sofa1)"/>
+          <rect x="300" y="430" width="780" height="40" rx="3" fill="#8a4e26"/>
+          <!-- Sofa arms -->
+          <rect x="290" y="425" width="40" height="130" rx="3" fill="#7a4520"/>
+          <rect x="1050" y="425" width="40" height="130" rx="3" fill="#7a4520"/>
+          <!-- Sofa cushions -->
+          <rect x="318" y="432" width="175" height="85" rx="3" fill="#9a5e30" stroke="#6b3a18" stroke-width="0.5"/>
+          <rect x="503" y="432" width="175" height="85" rx="3" fill="#8a5228" stroke="#6b3a18" stroke-width="0.5"/>
+          <rect x="688" y="432" width="175" height="85" rx="3" fill="#9a5e30" stroke="#6b3a18" stroke-width="0.5"/>
+          <rect x="873" y="432" width="175" height="85" rx="3" fill="#8a5228" stroke="#6b3a18" stroke-width="0.5"/>
+          <!-- Sofa legs -->
+          <rect x="330" y="548" width="16" height="28" rx="2" fill="#3a1e0a"/>
+          <rect x="1040" y="548" width="16" height="28" rx="2" fill="#3a1e0a"/>
+          <rect x="680" y="548" width="16" height="28" rx="2" fill="#3a1e0a"/>
+          <!-- Coffee table -->
+          <rect x="490" y="580" width="400" height="16" rx="3" fill="#5C3A21"/>
+          <rect x="498" y="582" width="384" height="12" rx="2" fill="#7a4c28" opacity="0.5"/>
+          <!-- Table wood grain -->
+          <line x1="498" y1="584" x2="882" y2="584" stroke="#4a2e14" stroke-width="0.5" opacity="0.4"/>
+          <line x1="498" y1="587" x2="882" y2="587" stroke="#4a2e14" stroke-width="0.5" opacity="0.3"/>
+          <!-- Table legs -->
+          <rect x="510" y="596" width="12" height="50" rx="2" fill="#3a2210"/>
+          <rect x="860" y="596" width="12" height="50" rx="2" fill="#3a2210"/>
+          <!-- Vase on table -->
+          <ellipse cx="700" cy="582" rx="18" ry="5" fill="#C8A45D" opacity="0.7"/>
+          <path d="M685 582 Q682 560 688 548 Q700 542 712 548 Q718 560 715 582Z" fill="#b89240" opacity="0.85"/>
+          <!-- Branches in vase -->
+          <line x1="700" y1="548" x2="695" y2="520" stroke="#5C3A21" stroke-width="1.5" opacity="0.7"/>
+          <line x1="700" y1="548" x2="706" y2="515" stroke="#5C3A21" stroke-width="1.5" opacity="0.7"/>
+          <line x1="695" y1="530" x2="685" y2="518" stroke="#5C3A21" stroke-width="1" opacity="0.6"/>
+          <circle cx="685" cy="518" r="4" fill="#8a6020" opacity="0.6"/>
+          <circle cx="695" cy="520" r="5" fill="#6b4a18" opacity="0.6"/>
+          <circle cx="706" cy="515" r="4" fill="#7a5520" opacity="0.6"/>
+          <!-- Floor lamp left -->
+          <rect x="168" y="320" width="8" height="220" rx="2" fill="#3a2210"/>
+          <ellipse cx="172" cy="320" rx="40" ry="16" fill="#6b4020" opacity="0.7"/>
+          <path d="M132 320 L172 296 L212 320Z" fill="#5a3518" opacity="0.6"/>
+          <ellipse cx="172" cy="540" rx="22" ry="6" fill="#2a1208" opacity="0.8"/>
+          <!-- Lamp glow -->
+          <ellipse cx="172" cy="320" rx="80" ry="40" fill="#C8A45D" opacity="0.12"/>
+          <!-- Bookshelf right -->
+          <rect x="1100" y="200" width="200" height="320" rx="2" fill="#3a2010"/>
+          <rect x="1108" y="208" width="184" height="8" rx="1" fill="#4a2c14"/>
+          <rect x="1108" y="280" width="184" height="8" rx="1" fill="#4a2c14"/>
+          <rect x="1108" y="350" width="184" height="8" rx="1" fill="#4a2c14"/>
+          <rect x="1108" y="420" width="184" height="8" rx="1" fill="#4a2c14"/>
+          <!-- Books on shelf -->
+          <rect x="1115" y="218" width="18" height="58" rx="1" fill="#8B4513" opacity="0.9"/>
+          <rect x="1135" y="222" width="14" height="54" rx="1" fill="#C8A45D" opacity="0.8"/>
+          <rect x="1151" y="215" width="20" height="61" rx="1" fill="#5C3A21" opacity="0.9"/>
+          <rect x="1173" y="220" width="16" height="56" rx="1" fill="#a06030" opacity="0.8"/>
+          <rect x="1191" y="218" width="22" height="58" rx="1" fill="#7a4020" opacity="0.9"/>
+          <!-- Pendant light center -->
+          <line x1="700" y1="0" x2="700" y2="140" stroke="#C8A45D" stroke-width="1.5" opacity="0.6"/>
+          <ellipse cx="700" cy="148" rx="45" ry="18" fill="#4a2c14" opacity="0.95"/>
+          <ellipse cx="700" cy="140" rx="42" ry="14" fill="#6b4020"/>
+          <ellipse cx="700" cy="148" rx="38" ry="8" fill="#C8A45D" opacity="0.25"/>
+          <!-- Light cone from pendant -->
+          <path d="M658 148 L560 400 L840 400 L742 148Z" fill="url(#light1)"/>
+          <!-- Wall art above sofa -->
+          <rect x="540" y="240" width="300" height="160" rx="2" fill="#2a1408"/>
+          <rect x="548" y="248" width="284" height="144" rx="1" fill="#1a0c04"/>
+          <!-- Abstract art in frame -->
+          <ellipse cx="690" cy="320" rx="80" ry="50" fill="none" stroke="#C8A45D" stroke-width="1" opacity="0.4"/>
+          <path d="M610 340 Q650 290 690 310 Q730 330 770 300" fill="none" stroke="#8B6343" stroke-width="1.5" opacity="0.5"/>
+          <circle cx="690" cy="320" r="8" fill="#C8A45D" opacity="0.3"/>
+          <!-- Dark overlay gradient for text readability -->
+          <rect width="1400" height="800" fill="url(#sky1)" opacity="0.35"/>
+          <linearGradient id="textShield1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1a0a03" stop-opacity="0.75"/>
+            <stop offset="55%" stop-color="#1a0a03" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#1a0a03" stop-opacity="0"/>
+          </linearGradient>
+          <rect width="1400" height="800" fill="url(#textShield1)"/>
+        </svg>
+      </div>
+
+      <!-- SLIDE 2 — Serene Dining Room, Candlelit -->
+      <div class="slide slide-2">
+        <svg viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#120803"/>
+              <stop offset="100%" stop-color="#2a1208"/>
+            </linearGradient>
+            <linearGradient id="table2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6b3a18"/>
+              <stop offset="100%" stop-color="#3a1e0a"/>
+            </linearGradient>
+            <radialGradient id="candleGlow" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#C8A45D" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="textShield2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#120803" stop-opacity="0.8"/>
+              <stop offset="50%" stop-color="#120803" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#120803" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1400" height="800" fill="url(#bg2)"/>
+          <rect width="1400" height="800" fill="url(#candleGlow)"/>
+          <!-- Wall panels -->
+          <rect x="0" y="0" width="1400" height="520" fill="#1a0c04" opacity="0.6"/>
+          <rect x="60" y="50" width="180" height="400" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.15"/>
+          <rect x="260" y="50" width="280" height="400" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.15"/>
+          <rect x="560" y="50" width="280" height="400" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.15"/>
+          <rect x="860" y="50" width="280" height="400" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.15"/>
+          <rect x="1160" y="50" width="180" height="400" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.5" opacity="0.15"/>
+          <!-- Skirting -->
+          <rect x="0" y="510" width="1400" height="10" fill="#1a0c04" opacity="0.95"/>
+          <!-- Floor -->
+          <rect x="0" y="520" width="1400" height="280" fill="#2a1408"/>
+          <line x1="0" y1="550" x2="1400" y2="550" stroke="#3a1e0a" stroke-width="0.8" opacity="0.7"/>
+          <line x1="0" y1="580" x2="1400" y2="580" stroke="#3a1e0a" stroke-width="0.8" opacity="0.7"/>
+          <line x1="0" y1="610" x2="1400" y2="610" stroke="#3a1e0a" stroke-width="0.8" opacity="0.7"/>
+          <line x1="0" y1="640" x2="1400" y2="640" stroke="#3a1e0a" stroke-width="0.8" opacity="0.7"/>
+          <!-- Dining table top -->
+          <ellipse cx="700" cy="570" rx="380" ry="55" fill="url(#table2)"/>
+          <ellipse cx="700" cy="565" rx="370" ry="46" fill="#7a4520" opacity="0.5"/>
+          <!-- Table wood grain -->
+          <ellipse cx="700" cy="565" rx="340" ry="38" fill="none" stroke="#5C3A21" stroke-width="0.8" opacity="0.5"/>
+          <ellipse cx="700" cy="565" rx="300" ry="30" fill="none" stroke="#5C3A21" stroke-width="0.5" opacity="0.3"/>
+          <!-- Table legs -->
+          <rect x="390" y="590" width="20" height="160" rx="3" fill="#3a1e0a"/>
+          <rect x="970" y="590" width="20" height="160" rx="3" fill="#3a1e0a"/>
+          <rect x="550" y="595" width="16" height="150" rx="3" fill="#3a1e0a" opacity="0.7"/>
+          <rect x="820" y="595" width="16" height="150" rx="3" fill="#3a1e0a" opacity="0.7"/>
+          <!-- Tablecloth hint -->
+          <ellipse cx="700" cy="570" rx="360" ry="50" fill="none" stroke="#F5F1E8" stroke-width="0.5" opacity="0.1"/>
+          <!-- Plates -->
+          <ellipse cx="500" cy="560" rx="38" ry="10" fill="#F5F1E8" opacity="0.85"/>
+          <ellipse cx="500" cy="560" rx="28" ry="7" fill="#ede8d8" opacity="0.8"/>
+          <ellipse cx="700" cy="558" rx="38" ry="10" fill="#F5F1E8" opacity="0.85"/>
+          <ellipse cx="700" cy="558" rx="28" ry="7" fill="#ede8d8" opacity="0.8"/>
+          <ellipse cx="900" cy="560" rx="38" ry="10" fill="#F5F1E8" opacity="0.85"/>
+          <ellipse cx="900" cy="560" rx="28" ry="7" fill="#ede8d8" opacity="0.8"/>
+          <!-- Wine glasses -->
+          <path d="M472 542 Q480 530 488 542" fill="none" stroke="#F5F1E8" stroke-width="1" opacity="0.6"/>
+          <line x1="480" y1="542" x2="480" y2="520" stroke="#F5F1E8" stroke-width="0.8" opacity="0.5"/>
+          <ellipse cx="480" cy="520" rx="10" ry="3" fill="none" stroke="#F5F1E8" stroke-width="0.8" opacity="0.5"/>
+          <path d="M672 540 Q680 528 688 540" fill="none" stroke="#F5F1E8" stroke-width="1" opacity="0.6"/>
+          <line x1="680" y1="540" x2="680" y2="518" stroke="#F5F1E8" stroke-width="0.8" opacity="0.5"/>
+          <ellipse cx="680" cy="518" rx="10" ry="3" fill="none" stroke="#F5F1E8" stroke-width="0.8" opacity="0.5"/>
+          <path d="M872 542 Q880 530 888 542" fill="none" stroke="#F5F1E8" stroke-width="1" opacity="0.6"/>
+          <line x1="880" y1="542" x2="880" y2="520" stroke="#F5F1E8" stroke-width="0.8" opacity="0.5"/>
+          <ellipse cx="880" cy="520" rx="10" ry="3" fill="none" stroke="#F5F1E8" stroke-width="0.8" opacity="0.5"/>
+          <!-- Candelabra center -->
+          <line x1="700" y1="555" x2="700" y2="500" stroke="#C8A45D" stroke-width="2.5" opacity="0.9"/>
+          <line x1="680" y1="530" x2="720" y2="530" stroke="#C8A45D" stroke-width="2" opacity="0.8"/>
+          <rect x="695" y="495" width="10" height="22" rx="1" fill="#F5F1E8" opacity="0.9"/>
+          <rect x="675" y="525" width="10" height="22" rx="1" fill="#F5F1E8" opacity="0.9"/>
+          <rect x="715" y="525" width="10" height="22" rx="1" fill="#F5F1E8" opacity="0.9"/>
+          <!-- Candle flames -->
+          <ellipse cx="700" cy="493" rx="3" ry="5" fill="#C8A45D" opacity="0.95"/>
+          <ellipse cx="700" cy="490" rx="1.5" ry="3" fill="#fff" opacity="0.7"/>
+          <ellipse cx="680" cy="523" rx="3" ry="5" fill="#C8A45D" opacity="0.95"/>
+          <ellipse cx="680" cy="520" rx="1.5" ry="3" fill="#fff" opacity="0.7"/>
+          <ellipse cx="720" cy="523" rx="3" ry="5" fill="#C8A45D" opacity="0.95"/>
+          <ellipse cx="720" cy="520" rx="1.5" ry="3" fill="#fff" opacity="0.7"/>
+          <!-- Candle glow halos -->
+          <circle cx="700" cy="493" r="25" fill="#C8A45D" opacity="0.08"/>
+          <circle cx="680" cy="523" r="20" fill="#C8A45D" opacity="0.07"/>
+          <circle cx="720" cy="523" r="20" fill="#C8A45D" opacity="0.07"/>
+          <!-- Dining chairs silhouette -->
+          <rect x="420" y="490" width="100" height="80" rx="3" fill="#2a1408" opacity="0.85"/>
+          <rect x="430" y="470" width="80" height="30" rx="2" fill="#2a1408" opacity="0.7"/>
+          <rect x="440" y="570" width="12" height="30" rx="2" fill="#1a0c04" opacity="0.8"/>
+          <rect x="498" y="570" width="12" height="30" rx="2" fill="#1a0c04" opacity="0.8"/>
+          <rect x="860" y="490" width="100" height="80" rx="3" fill="#2a1408" opacity="0.85"/>
+          <rect x="870" y="470" width="80" height="30" rx="2" fill="#2a1408" opacity="0.7"/>
+          <rect x="870" y="570" width="12" height="30" rx="2" fill="#1a0c04" opacity="0.8"/>
+          <rect x="928" y="570" width="12" height="30" rx="2" fill="#1a0c04" opacity="0.8"/>
+          <!-- Overhead chandelier -->
+          <line x1="700" y1="0" x2="700" y2="130" stroke="#C8A45D" stroke-width="2" opacity="0.7"/>
+          <ellipse cx="700" cy="138" rx="80" ry="18" fill="#2a1408" opacity="0.95"/>
+          <line x1="640" y1="138" x2="610" y2="168" stroke="#C8A45D" stroke-width="1.2" opacity="0.7"/>
+          <line x1="760" y1="138" x2="790" y2="168" stroke="#C8A45D" stroke-width="1.2" opacity="0.7"/>
+          <line x1="680" y1="138" x2="668" y2="172" stroke="#C8A45D" stroke-width="1.2" opacity="0.7"/>
+          <line x1="720" y1="138" x2="732" y2="172" stroke="#C8A45D" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="610" cy="174" r="6" fill="#C8A45D" opacity="0.85"/>
+          <circle cx="790" cy="174" r="6" fill="#C8A45D" opacity="0.85"/>
+          <circle cx="668" cy="176" r="6" fill="#C8A45D" opacity="0.85"/>
+          <circle cx="732" cy="176" r="6" fill="#C8A45D" opacity="0.85"/>
+          <circle cx="700" cy="138" r="6" fill="#C8A45D" opacity="0.85"/>
+          <!-- Chandelier glow -->
+          <ellipse cx="700" cy="200" rx="200" ry="60" fill="#C8A45D" opacity="0.07"/>
+          <!-- Side buffet table -->
+          <rect x="1120" y="380" width="220" height="140" rx="2" fill="#3a2010"/>
+          <rect x="1120" y="376" width="220" height="14" rx="2" fill="#5C3A21"/>
+          <rect x="1130" y="390" width="200" height="8" rx="1" fill="#4a2c14" opacity="0.5"/>
+          <rect x="1128" y="520" width="14" height="50" rx="2" fill="#2a1408"/>
+          <rect x="1318" y="520" width="14" height="50" rx="2" fill="#2a1408"/>
+          <!-- Mirror above buffet -->
+          <rect x="1160" y="200" width="140" height="168" rx="4" fill="#1a0c04" stroke="#C8A45D" stroke-width="2" opacity="0.9"/>
+          <rect x="1168" y="208" width="124" height="152" rx="3" fill="#0a0603" opacity="0.8"/>
+          <ellipse cx="1230" cy="284" rx="50" ry="55" fill="#C8A45D" opacity="0.04"/>
+          <rect width="1400" height="800" fill="url(#textShield2)"/>
+        </svg>
+      </div>
+
+      <!-- SLIDE 3 — Master Bedroom at Dawn -->
+      <div class="slide slide-3">
+        <svg viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0d0703"/>
+              <stop offset="100%" stop-color="#251408"/>
+            </linearGradient>
+            <linearGradient id="bed3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F5F1E8"/>
+              <stop offset="100%" stop-color="#d8d0c0"/>
+            </linearGradient>
+            <linearGradient id="headboard3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5C3A21"/>
+              <stop offset="100%" stop-color="#2a1208"/>
+            </linearGradient>
+            <linearGradient id="window3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a3a5c" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#0d1e30" stop-opacity="0.7"/>
+            </linearGradient>
+            <radialGradient id="sunrise3" cx="80%" cy="30%" r="50%">
+              <stop offset="0%" stop-color="#C8A45D" stop-opacity="0.3"/>
+              <stop offset="60%" stop-color="#8B4513" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#0d0703" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="textShield3" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0d0703" stop-opacity="0.85"/>
+              <stop offset="55%" stop-color="#0d0703" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#0d0703" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1400" height="800" fill="url(#bg3)"/>
+          <rect width="1400" height="800" fill="url(#sunrise3)"/>
+          <!-- Wall texture -->
+          <rect x="0" y="0" width="1400" height="530" fill="#160a04" opacity="0.5"/>
+          <!-- Large window right -->
+          <rect x="880" y="60" width="380" height="460" rx="3" fill="url(#window3)" stroke="#3a2010" stroke-width="4"/>
+          <!-- Window frame cross -->
+          <line x1="1070" y1="60" x2="1070" y2="520" stroke="#3a2010" stroke-width="5"/>
+          <line x1="880" y1="290" x2="1260" y2="290" stroke="#3a2010" stroke-width="5"/>
+          <!-- Window glow / dawn light -->
+          <rect x="884" y="64" width="182" height="222" fill="#C8A45D" opacity="0.06"/>
+          <rect x="1074" y="64" width="182" height="222" fill="#C8A45D" opacity="0.04"/>
+          <rect x="884" y="294" width="182" height="222" fill="#C8A45D" opacity="0.03"/>
+          <rect x="1074" y="294" width="182" height="222" fill="#C8A45D" opacity="0.02"/>
+          <!-- Window curtains -->
+          <path d="M880 60 Q840 200 870 520 L880 520Z" fill="#2a1408" opacity="0.9"/>
+          <path d="M1260 60 Q1300 200 1270 520 L1260 520Z" fill="#2a1408" opacity="0.9"/>
+          <!-- Dawn light ray -->
+          <path d="M1260 200 L1400 160 L1400 400 L1100 520Z" fill="#C8A45D" opacity="0.04"/>
+          <!-- Floor -->
+          <rect x="0" y="520" width="1400" height="280" fill="#1e0e06"/>
+          <line x1="0" y1="548" x2="1400" y2="548" stroke="#2a1208" stroke-width="0.8" opacity="0.6"/>
+          <line x1="0" y1="576" x2="1400" y2="576" stroke="#2a1208" stroke-width="0.8" opacity="0.6"/>
+          <line x1="0" y1="604" x2="1400" y2="604" stroke="#2a1208" stroke-width="0.8" opacity="0.6"/>
+          <line x1="0" y1="632" x2="1400" y2="632" stroke="#2a1208" stroke-width="0.8" opacity="0.6"/>
+          <!-- Skirting -->
+          <rect x="0" y="520" width="1400" height="8" fill="#120803" opacity="0.95"/>
+          <!-- Bed frame / headboard -->
+          <rect x="280" y="340" width="560" height="200" rx="3" fill="url(#headboard3)"/>
+          <!-- Headboard panels -->
+          <rect x="292" y="352" width="250" height="176" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.8" opacity="0.3"/>
+          <rect x="578" y="352" width="250" height="176" rx="2" fill="none" stroke="#C8A45D" stroke-width="0.8" opacity="0.3"/>
+          <!-- Headboard grain lines -->
+          <line x1="292" y1="370" x2="542" y2="370" stroke="#4a2c14" stroke-width="0.4" opacity="0.4"/>
+          <line x1="292" y1="390" x2="542" y2="390" stroke="#4a2c14" stroke-width="0.4" opacity="0.3"/>
+          <line x1="292" y1="410" x2="542" y2="410" stroke="#4a2c14" stroke-width="0.4" opacity="0.4"/>
+          <line x1="578" y1="370" x2="828" y2="370" stroke="#4a2c14" stroke-width="0.4" opacity="0.4"/>
+          <line x1="578" y1="390" x2="828" y2="390" stroke="#4a2c14" stroke-width="0.4" opacity="0.3"/>
+          <!-- Bed frame sides -->
+          <rect x="248" y="500" width="36" height="100" rx="2" fill="#3a2010"/>
+          <rect x="836" y="500" width="36" height="100" rx="2" fill="#3a2010"/>
+          <!-- Mattress -->
+          <rect x="248" y="500" width="624" height="80" rx="4" fill="#e8e0d0"/>
+          <!-- Duvet / bedding -->
+          <rect x="258" y="468" width="604" height="120" rx="8" fill="url(#bed3)"/>
+          <rect x="268" y="476" width="584" height="104" rx="6" fill="#ede8d8" opacity="0.4"/>
+          <!-- Pillow fold lines on duvet -->
+          <line x1="268" y1="490" x2="852" y2="490" stroke="#c8c0b0" stroke-width="0.5" opacity="0.5"/>
+          <line x1="268" y1="510" x2="852" y2="510" stroke="#c8c0b0" stroke-width="0.5" opacity="0.4"/>
+          <!-- Pillows -->
+          <rect x="280" y="446" width="220" height="80" rx="8" fill="#F5F1E8"/>
+          <rect x="620" y="446" width="220" height="80" rx="8" fill="#F5F1E8"/>
+          <rect x="295" y="455" width="190" height="62" rx="6" fill="#ede8d8" opacity="0.6"/>
+          <rect x="635" y="455" width="190" height="62" rx="6" fill="#ede8d8" opacity="0.6"/>
+          <!-- Pillow seam -->
+          <line x1="280" y1="486" x2="500" y2="486" stroke="#d8d0c0" stroke-width="0.5"/>
+          <line x1="620" y1="486" x2="840" y2="486" stroke="#d8d0c0" stroke-width="0.5"/>
+          <!-- Bed feet -->
+          <rect x="255" y="575" width="22" height="50" rx="3" fill="#2a1208"/>
+          <rect x="843" y="575" width="22" height="50" rx="3" fill="#2a1208"/>
+          <!-- Nightstand left -->
+          <rect x="120" y="470" width="130" height="100" rx="2" fill="#3a2010"/>
+          <rect x="120" y="466" width="130" height="12" rx="2" fill="#5C3A21"/>
+          <!-- Drawer -->
+          <rect x="126" y="490" width="118" height="50" rx="1" fill="#2a1408"/>
+          <circle cx="185" cy="515" r="5" fill="#C8A45D" opacity="0.8"/>
+          <!-- Table lamp on nightstand -->
+          <rect x="175" y="430" width="8" height="40" rx="1" fill="#C8A45D" opacity="0.7"/>
+          <path d="M158 430 L179 414 L200 430Z" fill="#5C3A21" opacity="0.85"/>
+          <ellipse cx="179" cy="430" rx="20" ry="5" fill="#3a2010" opacity="0.7"/>
+          <!-- Lamp glow -->
+          <ellipse cx="179" cy="430" rx="50" ry="25" fill="#C8A45D" opacity="0.1"/>
+          <ellipse cx="179" cy="440" rx="35" ry="18" fill="#C8A45D" opacity="0.08"/>
+          <!-- Nightstand right -->
+          <rect x="870" y="470" width="130" height="100" rx="2" fill="#3a2010"/>
+          <rect x="870" y="466" width="130" height="12" rx="2" fill="#5C3A21"/>
+          <rect x="876" y="490" width="118" height="50" rx="1" fill="#2a1408"/>
+          <circle cx="935" cy="515" r="5" fill="#C8A45D" opacity="0.8"/>
+          <!-- Plant on nightstand right -->
+          <rect x="918" y="448" width="24" height="22" rx="2" fill="#3a2010"/>
+          <path d="M930 448 Q918 420 925 410 Q930 405 935 410 Q942 420 930 448Z" fill="#4a6020" opacity="0.75"/>
+          <path d="M930 440 Q915 425 910 415" fill="none" stroke="#4a6020" stroke-width="2" opacity="0.65"/>
+          <path d="M930 440 Q945 425 950 415" fill="none" stroke="#4a6020" stroke-width="2" opacity="0.65"/>
+          <rect width="1400" height="800" fill="url(#textShield3)"/>
+        </svg>
+      </div>
+
+      <!-- SLIDE 4 — Luxury Home Office, Afternoon -->
+      <div class="slide slide-4">
+        <svg viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#140a04"/>
+              <stop offset="100%" stop-color="#2c1608"/>
+            </linearGradient>
+            <linearGradient id="desk4" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7a4520"/>
+              <stop offset="100%" stop-color="#3a1e0a"/>
+            </linearGradient>
+            <radialGradient id="windowGlow4" cx="85%" cy="40%" r="50%">
+              <stop offset="0%" stop-color="#C8A45D" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#C8A45D" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="textShield4" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#140a04" stop-opacity="0.82"/>
+              <stop offset="50%" stop-color="#140a04" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#140a04" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="1400" height="800" fill="url(#bg4)"/>
+          <rect width="1400" height="800" fill="url(#windowGlow4)"/>
+          <!-- Wall paneling -->
+          <rect x="0" y="0" width="1400" height="540" fill="#180d05" opacity="0.55"/>
+          <!-- Wall vertical panels (wainscoting) -->
+          <rect x="0" y="300" width="1400" height="12" fill="#100703" opacity="0.7"/>
+          <line x1="160" y1="0" x2="160" y2="312" stroke="#C8A45D" stroke-width="0.4" opacity="0.12"/>
+          <line x1="380" y1="0" x2="380" y2="312" stroke="#C8A45D" stroke-width="0.4" opacity="0.12"/>
+          <line x1="600" y1="0" x2="600" y2="312" stroke="#C8A45D" stroke-width="0.4" opacity="0.12"/>
+          <line x1="820" y1="0" x2="820" y2="312" stroke="#C8A45D" stroke-width="0.4" opacity="0.12"/>
+          <line x1="1040" y1="0" x2="1040" y2="312" stroke="#C8A45D" stroke-width="0.4" opacity="0.12"/>
+          <line x1="1260" y1="0" x2="1260" y2="312" stroke="#C8A45D" stroke-width="0.4" opacity="0.12"/>
+          <!-- Panel frames -->
+          <rect x="40" y="40" width="100" height="250" rx="1" fill="none" stroke="#C8A45D" stroke-width="0.4" opacity="0.1"/>
+          <rect x="180" y="40" width="180" height="250" rx="1" fill="none" stroke="#C8A45D" stroke-width="0.4" opacity="0.1"/>
+          <rect x="400" y="40" width="180" height="250" rx="1" fill="none" stroke="#C8A45D" stroke-width="0.4" opacity="0.1"/>
+          <!-- Large window right -->
+          <rect x="950" y="40" width="400" height="500" rx="3" fill="#1a3050" opacity="0.4" stroke="#3a2010" stroke-width="5"/>
+          <line x1="1150" y1="40" x2="1150" y2="540" stroke="#3a2010" stroke-width="5"/>
+          <line x1="950" y1="290" x2="1350" y2="290" stroke="#3a2010" stroke-width="4"/>
+          <!-- Window light effect -->
+          <rect x="955" y="45" width="191" height="241" fill="#C8A45D" opacity="0.06"/>
+          <rect x="1154" y="45" width="191" height="241" fill="#C8A45D" opacity="0.04"/>
+          <path d="M1350 45 L1400 45 L1400 300 L950 540Z" fill="#C8A45D" opacity="0.03"/>
+          <!-- Window curtains -->
+          <path d="M950 40 Q900 180 940 540 L950 540Z" fill="#2a1408" opacity="0.9"/>
+          <path d="M1350 40 Q1400 180 1360 540 L1350 540Z" fill="#2a1408" opacity="0.9"/>
+          <!-- Skirting -->
+          <rect x="0" y="532" width="1400" height="10" fill="#0e0703" opacity="0.95"/>
+          <!-- Floor -->
+          <rect x="0" y="542" width="1400" height="258" fill="#1e0e06"/>
+          <line x1="0" y1="570" x2="1400" y2="570" stroke="#2a1208" stroke-width="0.7" opacity="0.6"/>
+          <line x1="0" y1="598" x2="1400" y2="598" stroke="#2a1208" stroke-width="0.7" opacity="0.6"/>
+          <line x1="0" y1="626" x2="1400" y2="626" stroke="#2a1208" stroke-width="0.7" opacity="0.6"/>
+          <line x1="0" y1="654" x2="1400" y2="654" stroke="#2a1208" stroke-width="0.7" opacity="0.6"/>
+          <!-- Bookshelf wall left -->
+          <rect x="30" y="100" width="260" height="440" rx="2" fill="#2a1408" opacity="0.95"/>
+          <rect x="38" y="108" width="244" height="6" rx="1" fill="#3a2010"/>
+          <rect x="38" y="184" width="244" height="6" rx="1" fill="#3a2010"/>
+          <rect x="38" y="260" width="244" height="6" rx="1" fill="#3a2010"/>
+          <rect x="38" y="336" width="244" height="6" rx="1" fill="#3a2010"/>
+          <rect x="38" y="412" width="244" height="6" rx="1" fill="#3a2010"/>
+          <!-- Books -->
+          <rect x="44" y="116" width="16" height="64" rx="1" fill="#8B4513" opacity="0.9"/>
+          <rect x="62" y="120" width="12" height="60" rx="1" fill="#C8A45D" opacity="0.8"/>
+          <rect x="76" y="114" width="18" height="66" rx="1" fill="#5C3A21" opacity="0.9"/>
+          <rect x="96" y="118" width="14" height="62" rx="1" fill="#a06030"/>
+          <rect x="112" y="116" width="20" height="64" rx="1" fill="#7a4020" opacity="0.9"/>
+          <rect x="134" y="119" width="14" height="61" rx="1" fill="#C8A45D" opacity="0.7"/>
+          <rect x="150" y="115" width="16" height="65" rx="1" fill="#4a2c14" opacity="0.9"/>
+          <rect x="168" y="120" width="18" height="60" rx="1" fill="#8B4513" opacity="0.8"/>
+          <rect x="188" y="116" width="14" height="64" rx="1" fill="#C8A45D" opacity="0.85"/>
+          <rect x="204" y="119" width="20" height="61" rx="1" fill="#5C3A21" opacity="0.9"/>
+          <rect x="226" y="116" width="16" height="64" rx="1" fill="#7a4020" opacity="0.9"/>
+          <rect x="44" y="192" width="14" height="64" rx="1" fill="#C8A45D" opacity="0.75"/>
+          <rect x="60" y="194" width="18" height="62" rx="1" fill="#5C3A21" opacity="0.9"/>
+          <rect x="80" y="191" width="16" height="65" rx="1" fill="#8B4513" opacity="0.85"/>
+          <rect x="98" y="194" width="20" height="62" rx="1" fill="#a07040" opacity="0.8"/>
+          <rect x="120" y="192" width="14" height="64" rx="1" fill="#4a2c14"/>
+          <rect x="136" y="195" width="16" height="61" rx="1" fill="#C8A45D" opacity="0.7"/>
+          <!-- Decorative object on shelf -->
+          <ellipse cx="220" cy="256" rx="18" ry="5" fill="#C8A45D" opacity="0.7"/>
+          <path d="M205 256 Q202 235 208 224 Q220 218 232 224 Q238 235 235 256Z" fill="#b89240" opacity="0.8"/>
+          <!-- Executive desk -->
+          <rect x="300" y="490" width="600" height="54" rx="4" fill="url(#desk4)"/>
+          <rect x="308" y="492" width="584" height="10" rx="2" fill="#8a5228" opacity="0.5"/>
+          <!-- Desk grain lines -->
+          <line x1="308" y1="502" x2="884" y2="502" stroke="#5C3A21" stroke-width="0.5" opacity="0.4"/>
+          <line x1="308" y1="512" x2="884" y2="512" stroke="#5C3A21" stroke-width="0.4" opacity="0.3"/>
+          <line x1="308" y1="522" x2="884" y2="522" stroke="#5C3A21" stroke-width="0.3" opacity="0.2"/>
+          <!-- Desk modesty panel -->
+          <rect x="310" y="542" width="580" height="12" rx="1" fill="#3a2010"/>
+          <!-- Desk legs -->
+          <rect x="318" y="542" width="24" height="100" rx="3" fill="#2a1208"/>
+          <rect x="858" y="542" width="24" height="100" rx="3" fill="#2a1208"/>
+          <!-- Desk drawer unit -->
+          <rect x="740" y="492" width="140" height="100" rx="2" fill="#3a2010" opacity="0.9"/>
+          <rect x="748" y="500" width="124" height="38" rx="1" fill="#2a1208"/>
+          <rect x="748" y="544" width="124" height="38" rx="1" fill="#2a1208"/>
+          <circle cx="810" cy="519" r="5" fill="#C8A45D" opacity="0.8"/>
+          <circle cx="810" cy="563" r="5" fill="#C8A45D" opacity="0.8"/>
+          <!-- Laptop on desk -->
+          <rect x="430" y="474" width="180" height="120" rx="3" fill="#1a1008" opacity="0.9"/>
+          <rect x="438" y="480" width="164" height="106" rx="2" fill="#0d0806" opacity="0.95"/>
+          <!-- Laptop screen glow -->
+          <rect x="442" y="484" width="156" height="98" rx="1" fill="#1a2a40" opacity="0.7"/>
+          <rect x="448" y="490" width="144" height="86" rx="1" fill="#C8A45D" opacity="0.06"/>
+          <!-- Laptop base -->
+          <rect x="390" y="486" width="260" height="12" rx="2" fill="#2a2010" opacity="0.95"/>
+          <rect x="400" y="498" width="240" height="6" rx="1" fill="#1a1008" opacity="0.9"/>
+          <!-- Desk lamp -->
+          <rect x="340" y="460" width="8" height="34" rx="2" fill="#C8A45D" opacity="0.8"/>
+          <path d="M340 460 Q330 440 355 430 Q370 438 360 460Z" fill="#3a2010" opacity="0.9"/>
+          <ellipse cx="352" cy="432" rx="16" ry="5" fill="#C8A45D" opacity="0.5"/>
+          <ellipse cx="352" cy="432" rx="40" ry="16" fill="#C8A45D" opacity="0.08"/>
+          <!-- Papers / notebook -->
+          <rect x="600" y="482" width="90" height="70" rx="1" fill="#F5F1E8" opacity="0.7"/>
+          <line x1="608" y1="496" x2="682" y2="496" stroke="#5C3A21" stroke-width="0.8" opacity="0.4"/>
+          <line x1="608" y1="508" x2="682" y2="508" stroke="#5C3A21" stroke-width="0.8" opacity="0.3"/>
+          <line x1="608" y1="520" x2="682" y2="520" stroke="#5C3A21" stroke-width="0.8" opacity="0.3"/>
+          <!-- Leather chair -->
+          <rect x="500" y="570" width="200" height="60" rx="4" fill="#2a1408" opacity="0.9"/>
+          <rect x="508" y="560" width="184" height="18" rx="3" fill="#3a2010" opacity="0.9"/>
+          <rect x="490" y="558" width="26" height="80" rx="3" fill="#2a1408" opacity="0.85"/>
+          <rect x="684" y="558" width="26" height="80" rx="3" fill="#2a1408" opacity="0.85"/>
+          <rect x="520" y="630" width="16" height="40" rx="2" fill="#1a0c04"/>
+          <rect x="664" y="630" width="16" height="40" rx="2" fill="#1a0c04"/>
+          <rect width="1400" height="800" fill="url(#textShield4)"/>
+        </svg>
+      </div>
+
+    </div>
+    <div class="hero-content" id="heroContent">
+      <span class="hero-eyebrow">Handcrafted with Passion</span>
+      <h1 class="hero-title">Welcome to <em>Wood Heaven</em></h1>
+      <p class="hero-sub">Premium wooden furniture for modern homes — where timeless craftsmanship meets contemporary design.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-gold">Shop Now <i class="fa fa-arrow-right"></i></a>
+        <a href="#about" class="btn btn-hero-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+    <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fa fa-chevron-left"></i></button>
+    <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fa fa-chevron-right"></i></button>
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══════════════════════════════════════════════════ -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Handcrafted Excellence</span>
+    <span>Premium Oak &amp; Teak</span>
+    <span>Sustainable Sourcing</span>
+    <span>Bespoke Designs</span>
+    <span>15 Years of Mastery</span>
+    <span>Free Delivery</span>
+    <span>Handcrafted Excellence</span>
+    <span>Premium Oak &amp; Teak</span>
+    <span>Sustainable Sourcing</span>
+    <span>Bespoke Designs</span>
+    <span>15 Years of Mastery</span>
+    <span>Free Delivery</span>
+  </div>
+</div>
+
+<!-- ═══ PRODUCTS ══════════════════════════════════════════════════ -->
+<section id="products">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Our Collection</span>
+      <h2 class="section-title">Featured <em>Pieces</em></h2>
+      <p>Each piece is handcrafted by master artisans using only the finest sustainable hardwoods.</p>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal delay-1">
+        <div class="product-img">
+          <div class="product-img-inner p1"></div>
+          <span class="product-badge">Bestseller</span>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Living Room</div>
+          <div class="product-name">Artisan Walnut Sofa</div>
+          <div class="product-desc">Hand-carved solid walnut frame with premium linen upholstery.</div>
+          <div class="product-footer">
+            <div class="product-price">$2,840 <span>USD</span></div>
+            <button class="btn-card"><span>View Details</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal delay-2">
+        <div class="product-img">
+          <div class="product-img-inner p2"></div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Dining Room</div>
+          <div class="product-name">Oak Dining Table</div>
+          <div class="product-desc">Solid white oak with a natural oil finish. Seats 6–8 guests.</div>
+          <div class="product-footer">
+            <div class="product-price">$3,450 <span>USD</span></div>
+            <button class="btn-card"><span>View Details</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal delay-3">
+        <div class="product-img">
+          <div class="product-img-inner p3"></div>
+          <span class="product-badge">New</span>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Bedroom</div>
+          <div class="product-name">Teak Platform Bed</div>
+          <div class="product-desc">Low-profile platform bed in aged teak with hidden storage.</div>
+          <div class="product-footer">
+            <div class="product-price">$1,980 <span>USD</span></div>
+            <button class="btn-card"><span>View Details</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal delay-4">
+        <div class="product-img">
+          <div class="product-img-inner p4"></div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Office</div>
+          <div class="product-name">Executive Desk</div>
+          <div class="product-desc">Mahogany executive desk with hand-dovetail drawers.</div>
+          <div class="product-footer">
+            <div class="product-price">$2,200 <span>USD</span></div>
+            <button class="btn-card"><span>View Details</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal delay-5">
+        <div class="product-img">
+          <div class="product-img-inner p5"></div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Living Room</div>
+          <div class="product-name">Cedar Bookshelf</div>
+          <div class="product-desc">Open-back cedar bookshelf with adjustable floating shelves.</div>
+          <div class="product-footer">
+            <div class="product-price">$890 <span>USD</span></div>
+            <button class="btn-card"><span>View Details</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal delay-6">
+        <div class="product-img">
+          <div class="product-img-inner p6"></div>
+          <span class="product-badge">Limited</span>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Accent</div>
+          <div class="product-name">Ebony Accent Chair</div>
+          <div class="product-desc">Sculptural ebony accent chair — limited edition of 50 pieces.</div>
+          <div class="product-footer">
+            <div class="product-price">$1,640 <span>USD</span></div>
+            <button class="btn-card"><span>View Details</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:3.5rem" class="reveal">
+      <a href="#" class="btn btn-outline">View All Products <i class="fa fa-arrow-right" style="margin-left:4px"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ════════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrapper reveal-left">
+        <div class="about-img"></div>
+        <div class="about-img-accent">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Years of Craft</div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Where Wood Becomes <em>Art</em></h2>
+        <p>Wood Heaven was born from a single belief: that furniture should tell a story. Founded in 2010 by master craftsman Aryan Khan, every piece we create begins with responsibly harvested hardwood and ends with a heirloom that lasts generations.</p>
+        <p>We work exclusively with artisans who have spent decades perfecting their craft — joining, carving, finishing — to ensure that when a Wood Heaven piece enters your home, it transforms it.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-icon"><i class="fa fa-leaf"></i></div>
+            <div>
+              <div class="value-title">Sustainable</div>
+              <div class="value-desc">FSC-certified wood from managed forests only.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fa fa-hands"></i></div>
+            <div>
+              <div class="value-title">Handcrafted</div>
+              <div class="value-desc">Every joint hand-cut; no shortcuts, no compromise.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fa fa-star"></i></div>
+            <div>
+              <div class="value-title">Premium Quality</div>
+              <div class="value-desc">Only the finest grade A hardwoods make the cut.</div>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon"><i class="fa fa-shield-halved"></i></div>
+            <div>
+              <div class="value-title">Lifetime Warranty</div>
+              <div class="value-desc">We stand behind every piece, forever.</div>
+            </div>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Get in Touch <i class="fa fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══════════════════════════════════════════════════ -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Inspiration</span>
+      <h2 class="section-title">The <em>Gallery</em></h2>
+      <p>A glimpse into the spaces we've helped create — and the craftsmanship behind each piece.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal delay-1" onclick="openLightbox(0)">
+        <div class="gallery-inner g1"></div>
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item reveal delay-2" onclick="openLightbox(1)">
+        <div class="gallery-inner g2"></div>
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item reveal delay-3" onclick="openLightbox(2)">
+        <div class="gallery-inner g3"></div>
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item reveal delay-2" onclick="openLightbox(3)">
+        <div class="gallery-inner g4"></div>
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item reveal delay-3" onclick="openLightbox(4)">
+        <div class="gallery-inner g5"></div>
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item reveal delay-4" onclick="openLightbox(5)">
+        <div class="gallery-inner g6"></div>
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+      <div class="gallery-item reveal delay-5" onclick="openLightbox(6)">
+        <div class="gallery-inner g7"></div>
+        <div class="gallery-overlay"><i class="fa fa-expand"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-content" id="lightboxContent">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  </div>
+</div>
+
+<!-- ═══ TESTIMONIALS ══════════════════════════════════════════════ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="section-label">What Clients Say</span>
+      <h2 class="section-title" style="color:var(--white)">Loved by <em>Homeowners</em></h2>
+    </div>
+    <div class="test-slider-wrapper">
+      <div class="test-track" id="testTrack">
+
+        <div class="testimonial-card">
+          <div class="test-quote-icon">"</div>
+          <p class="test-text">The walnut dining table we ordered exceeded every expectation. The grain is exquisite, the finish flawless. It has become the centrepiece of our home and we receive compliments every single time we host dinner.</p>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-author">
+            <div class="test-avatar">S</div>
+            <div>
+              <div class="test-name">Sarah Mitchell</div>
+              <div class="test-role">Interior Designer, London</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="test-quote-icon">"</div>
+          <p class="test-text">After years of searching for a bed frame with real character, Wood Heaven delivered something beyond imagination. The teak platform bed is sculptural, serene, and built to last a lifetime. Worth every penny.</p>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-author">
+            <div class="test-avatar">J</div>
+            <div>
+              <div class="test-name">James Okonkwo</div>
+              <div class="test-role">Architect, Lagos</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="test-quote-icon">"</div>
+          <p class="test-text">Furniture as investment. That is how I think about Wood Heaven now. The cedar bookshelf arrived perfectly packaged, assembled effortlessly, and feels like it was made specifically for my study. Truly exceptional craftsmanship.</p>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-author">
+            <div class="test-avatar">A</div>
+            <div>
+              <div class="test-name">Amina Al-Rashid</div>
+              <div class="test-role">Author, Dubai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="test-quote-icon">"</div>
+          <p class="test-text">The executive mahogany desk transformed my home office into a space I genuinely look forward to working in. The dovetail drawers are a work of art in themselves. I've ordered three more pieces since.</p>
+          <div class="test-stars">★★★★★</div>
+          <div class="test-author">
+            <div class="test-avatar">R</div>
+            <div>
+              <div class="test-name">Rafael Dos Santos</div>
+              <div class="test-role">Entrepreneur, São Paulo</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="test-nav">
+      <button onclick="testPrev()"><i class="fa fa-chevron-left"></i></button>
+      <button onclick="testNext()"><i class="fa fa-chevron-right"></i></button>
+    </div>
+    <div class="test-dots" id="testDots"></div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-form-side reveal-left">
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title">Let's Create Something <em>Beautiful</em></h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Aryan"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Khan"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="hello@yourmail.com"/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option value="">Select a topic...</option>
+            <option>Product Inquiry</option>
+            <option>Custom Order</option>
+            <option>Delivery</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your dream piece..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="submitForm()" style="width:100%;justify-content:center">
+          Send Message <i class="fa fa-paper-plane"></i>
+        </button>
+      </div>
+
+      <div class="contact-info-side reveal-right">
+        <div class="contact-info-title">Visit Our Shop</div>
+        <p class="contact-info-sub">Come experience the warmth and texture of our furniture in person. Our design consultants are ready to help you find the perfect piece.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa fa-map-marker-alt"></i></div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-value">14 Craftsman Lane, Dera ghazi khans, Punjab</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa fa-phone"></i></div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value">+92 300 123 4567</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa fa-envelope"></i></div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">hello@woodheaven.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fa fa-clock"></i></div>
+          <div>
+            <div class="contact-item-label">Showroom Hours</div>
+            <div class="contact-item-value">Mon–Sat, 10am – 7pm</div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d108862.27726636524!2d74.23149699759521!3d31.48291767613476!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e58107d9%3A0xc23abe6ccc7e2462!2sLahore%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1717000000000!5m2!1sen!2s"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Wood <span>Heaven</span></div>
+        <p>Premium handcrafted wooden furniture that transforms houses into homes. Each piece is a legacy built to last generations.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-pinterest-p"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="#">Living Room</a></li>
+          <li><a href="#">Dining Room</a></li>
+          <li><a href="#">Bedroom</a></li>
+          <li><a href="#">Home Office</a></li>
+          <li><a href="#">Outdoor</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#">Craftsmen</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Delivery Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Care Guide</a></li>
+          <li><a href="#">Warranty</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Wood Heaven. All rights reserved. Crafted with love in Dera ghazi khan.</p>
+      <p><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ BACK TO TOP ════════════════════════════════════════════════ -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <i class="fa fa-chevron-up"></i>
+</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════ JAVASCRIPT ════════════════════════════════════ -->
+<script>
+/* ── HERO SLIDER ──────────────────────────────────────────────── */
+const slides = document.querySelectorAll('.slide');
+const dotsContainer = document.getElementById('sliderDots');
+const heroContent = document.getElementById('heroContent');
+let currentSlide = 0;
+let autoSlideTimer;
+
+// Create dots
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goToSlide(i);
+  dotsContainer.appendChild(dot);
+});
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dotsContainer.children[currentSlide].classList.remove('active');
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dotsContainer.children[currentSlide].classList.add('active');
+  resetAutoSlide();
+}
+
+function changeSlide(dir) { goToSlide(currentSlide + dir); }
+
+function resetAutoSlide() {
+  clearInterval(autoSlideTimer);
+  autoSlideTimer = setInterval(() => goToSlide(currentSlide + 1), 5500);
+}
+
+resetAutoSlide();
+
+// Hero entrance animation
+setTimeout(() => heroContent.classList.add('animated'), 200);
+
+/* ── NAVBAR SCROLL ─────────────────────────────────────────────── */
+const navbar = document.getElementById('navbar');
+const btt = document.getElementById('btt');
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id], #home');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  navbar.classList.toggle('scrolled', y > 60);
+  btt.classList.toggle('visible', y > 400);
+  // Active nav link
+  let current = '';
+  document.querySelectorAll('section').forEach(s => {
+    if (s.offsetTop - 120 <= y) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+/* ── MOBILE MENU ───────────────────────────────────────────────── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── SCROLL REVEAL ─────────────────────────────────────────────── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+/* ── TESTIMONIALS SLIDER ────────────────────────────────────────── */
+const testTrack = document.getElementById('testTrack');
+const testDotsContainer = document.getElementById('testDots');
+const totalTests = document.querySelectorAll('.testimonial-card').length;
+let currentTest = 0;
+let testTimer;
+
+// Build dots
+for (let i = 0; i < totalTests; i++) {
+  const d = document.createElement('div');
+  d.className = 'test-dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goToTest(i);
+  testDotsContainer.appendChild(d);
+}
+
+function goToTest(n) {
+  currentTest = (n + totalTests) % totalTests;
+  testTrack.style.transform = `translateX(-${currentTest * 100}%)`;
+  document.querySelectorAll('.test-dot').forEach((d, i) =>
+    d.classList.toggle('active', i === currentTest)
+  );
+  resetTestTimer();
+}
+
+function testNext() { goToTest(currentTest + 1); }
+function testPrev() { goToTest(currentTest - 1); }
+
+function resetTestTimer() {
+  clearInterval(testTimer);
+  testTimer = setInterval(() => goToTest(currentTest + 1), 6000);
+}
+resetTestTimer();
+
+/* ── GALLERY LIGHTBOX ───────────────────────────────────────────── */
+const lightboxColors = ['#3a2210','#5C3A21','#2C1A0E','#6b4a2e','#4a2c14','#3a2210','#2C1A0E'];
+function openLightbox(index) {
+  const lb = document.getElementById('lightbox');
+  const lbc = document.getElementById('lightboxContent');
+  lbc.style.background = `linear-gradient(135deg, ${lightboxColors[index]}, #C8A45D)`;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (!e || e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox({target:{id:'lightbox'}}); });
+
+/* ── CONTACT FORM ────────────────────────────────────────────────── */
+function submitForm() {
+  const toast = document.getElementById('toast');
+  toast.textContent = '✓ Message sent! We\'ll be in touch soon.';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+/* ── CARD TILT EFFECT ─────────────────────────────────────────── */
+document.querySelectorAll('.product-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -10;
+    card.style.transform = `translateY(-10px) rotateX(${y}deg) rotateY(${x}deg)`;
+    card.style.transformStyle = 'preserve-3d';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transformStyle = '';
+  });
+});
+
+/* ── SMOOTH ANCHOR SCROLL ───────────────────────────────────────── */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = target.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
